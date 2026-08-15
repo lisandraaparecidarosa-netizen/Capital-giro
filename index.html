@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parecer Executivo — Gestão de Caixa e Capital de Giro | Grupo 02</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy-900:#080d1f; --navy-800:#0d1430; --navy-700:#141d42; --navy-600:#1c2755;
+  --line:rgba(255,255,255,.09); --line-2:rgba(255,255,255,.16);
+  --txt:#e8ecf7; --txt-2:#a3add0; --txt-3:#6f7ba5;
+  --purple:#7c6bf5; --purple-2:#a394ff; --gold:#e8b95a; --gold-2:#f5d38c;
+  --green:#3fbf8f; --yellow:#e8c85a; --orange:#ef8f4b; --red:#ef5a6f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:
+    radial-gradient(1100px 620px at 82% -8%, rgba(124,107,245,.20), transparent 60%),
+    radial-gradient(900px 520px at 6% 104%, rgba(232,185,90,.10), transparent 62%),
+    var(--navy-900);
+  color:var(--txt); font-family:'Inter',system-ui,sans-serif; font-weight:400;
+  -webkit-font-smoothing:antialiased; line-height:1.6; min-height:100vh;
+}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px 90px}
+header.top{padding:52px 0 26px;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+h1{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(30px,4.4vw,50px);line-height:1.08;letter-spacing:-.02em}
+h1 em{font-style:italic;color:var(--gold-2)}
+.sub{color:var(--txt-2);font-size:15.5px;margin-top:14px;max-width:820px}
+.meta{display:flex;flex-wrap:wrap;gap:22px;margin-top:22px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--txt-3);letter-spacing:.06em}
+.meta b{color:var(--txt-2);font-weight:500}
+
+.disclaimer{margin-top:26px;border:1px solid rgba(232,185,90,.28);background:rgba(232,185,90,.06);border-radius:12px;padding:16px 20px;font-size:13.5px;color:var(--txt-2)}
+.disclaimer strong{color:var(--gold-2);font-weight:600}
+
+nav.tabs{position:sticky;top:0;z-index:40;background:rgba(8,13,31,.90);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);margin:0 -28px 34px;padding:0 28px}
+.tabs-inner{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs-inner::-webkit-scrollbar{display:none}
+.tab{background:none;border:none;color:var(--txt-3);font-family:'Inter',sans-serif;font-size:13.5px;font-weight:500;padding:16px 15px;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;transition:.18s}
+.tab:hover{color:var(--txt-2)}
+.tab.on{color:var(--gold-2);border-bottom-color:var(--gold)}
+.panel{display:none;animation:fade .35s ease}
+.panel.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+h2{font-family:'Fraunces',serif;font-weight:600;font-size:25px;letter-spacing:-.01em;margin:44px 0 6px}
+h2:first-child{margin-top:6px}
+h3{font-family:'Inter',sans-serif;font-size:15px;font-weight:600;letter-spacing:.01em;margin:30px 0 12px;color:var(--txt)}
+.lead{color:var(--txt-2);font-size:14.5px;max-width:900px;margin-bottom:20px}
+p{color:var(--txt-2);font-size:14.5px}
+.num{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:940px){.g4,.g3,.g2{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.g4,.g3,.g2{grid-template-columns:1fr}}
+
+.card{background:linear-gradient(160deg,rgba(28,39,85,.55),rgba(13,20,48,.45));border:1px solid var(--line);border-radius:16px;padding:22px}
+.kpi .label{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--txt-3);margin-bottom:12px}
+.kpi .value{font-family:'IBM Plex Mono',monospace;font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1}
+.kpi .foot{font-size:12.5px;color:var(--txt-3);margin-top:10px}
+.v-red{color:var(--red)} .v-gold{color:var(--gold-2)} .v-green{color:var(--green)}
+.v-orange{color:var(--orange)} .v-yellow{color:var(--yellow)} .v-purple{color:var(--purple-2)}
+
+table{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:13.5px}
+th{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--txt-3);text-align:right;padding:11px 12px;border-bottom:1px solid var(--line-2);font-weight:500}
+th:first-child,td:first-child{text-align:left}
+td{padding:13px 12px;border-bottom:1px solid var(--line);text-align:right;color:var(--txt-2)}
+td:first-child{color:var(--txt);font-weight:500}
+tbody tr:hover td{background:rgba(124,107,245,.06)}
+tfoot td{border-bottom:none;border-top:1px solid var(--line-2);color:var(--txt);font-weight:600}
+.tbl-scroll{overflow-x:auto}
+
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:100px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.08em;font-weight:500;white-space:nowrap}
+.p-green{background:rgba(63,191,143,.14);color:var(--green);border:1px solid rgba(63,191,143,.3)}
+.p-yellow{background:rgba(232,200,90,.14);color:var(--yellow);border:1px solid rgba(232,200,90,.3)}
+.p-orange{background:rgba(239,143,75,.14);color:var(--orange);border:1px solid rgba(239,143,75,.3)}
+.p-red{background:rgba(239,90,111,.14);color:var(--red);border:1px solid rgba(239,90,111,.3)}
+.p-purple{background:rgba(124,107,245,.16);color:var(--purple-2);border:1px solid rgba(124,107,245,.32)}
+
+.bar-row{display:grid;grid-template-columns:150px 1fr 96px;align-items:center;gap:14px;margin-bottom:11px;font-size:13px}
+.bar-track{height:9px;background:rgba(255,255,255,.06);border-radius:100px;overflow:hidden}
+.bar-fill{height:100%;border-radius:100px}
+.bar-val{font-family:'IBM Plex Mono',monospace;font-size:12.5px;text-align:right;color:var(--txt-2)}
+
+.stack{display:flex;height:34px;border-radius:8px;overflow:hidden;margin-bottom:6px;border:1px solid var(--line)}
+.seg{display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#0a0f24;font-weight:600}
+.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:12px;color:var(--txt-3);margin:14px 0 26px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;vertical-align:middle}
+
+.co-card{border-left:3px solid var(--line-2);padding-left:20px;margin-bottom:8px}
+.co-card.c-yellow{border-left-color:var(--yellow)}
+.co-card.c-orange{border-left-color:var(--orange)}
+.co-card.c-red{border-left-color:var(--red)}
+.co-card.c-green{border-left-color:var(--green)}
+
+ul{margin:8px 0 8px 18px;color:var(--txt-2);font-size:14px}
+li{margin-bottom:7px}
+.calc{font-family:'IBM Plex Mono',monospace;font-size:12.5px;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--txt-2);margin:10px 0;white-space:pre-wrap;line-height:1.75}
+.calc b{color:var(--gold-2);font-weight:600}
+
+.q{border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:14px;background:rgba(13,20,48,.4)}
+.q .qh{font-family:'Fraunces',serif;font-size:17px;font-weight:600;color:var(--txt);margin-bottom:10px}
+.q .qa{font-size:14.5px;color:var(--txt-2)}
+.q .qa strong{color:var(--gold-2);font-weight:600}
+
+.step{display:grid;grid-template-columns:38px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:none}
+.step .n{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--gold);border:1px solid rgba(232,185,90,.3);border-radius:8px;height:32px;display:flex;align-items:center;justify-content:center}
+.step .t{font-weight:600;color:var(--txt);font-size:14.5px;margin-bottom:4px}
+.step .d{font-size:13.5px;color:var(--txt-2)}
+.step .tag{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;color:var(--txt-3);margin-top:6px}
+
+pre.code{font-family:'IBM Plex Mono',monospace;font-size:12.5px;background:#05091a;border:1px solid var(--line);border-radius:12px;padding:18px 20px;overflow-x:auto;color:#c3cbe8;line-height:1.7}
+pre.code .c{color:var(--txt-3)}
+pre.code .k{color:var(--gold-2)}
+a{color:var(--purple-2);text-decoration:none;border-bottom:1px solid rgba(163,148,255,.35)}
+a:hover{color:var(--gold-2);border-bottom-color:var(--gold)}
+footer{margin-top:60px;padding-top:26px;border-top:1px solid var(--line);font-size:12.5px;color:var(--txt-3);display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.flowbox{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--txt-2);margin:14px 0 6px}
+.flowbox span.b{border:1px solid var(--line-2);border-radius:8px;padding:8px 13px;background:rgba(28,39,85,.45)}
+.flowbox span.ar{color:var(--gold)}
+.warnbox{border:1px solid rgba(239,90,111,.3);background:rgba(239,90,111,.07);border-radius:12px;padding:16px 20px;font-size:13.5px;color:var(--txt-2);margin:16px 0}
+.warnbox strong{color:var(--red)}
+.okbox{border:1px solid rgba(63,191,143,.3);background:rgba(63,191,143,.07);border-radius:12px;padding:16px 20px;font-size:13.5px;color:var(--txt-2);margin:16px 0}
+.okbox strong{color:var(--green)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="eyebrow">MBA Analista Financeiro Empresarial · Grupo 02 · 14/08/2026</div>
+  <h1>Gestão de Caixa e <em>Capital de Giro</em><br>Parecer Executivo — 4 Empresas</h1>
+  <p class="sub">Diagnóstico de ciclo operacional, ciclo financeiro e necessidade de capital de giro para quatro empresas em recuperação. Todas as classificações derivam exclusivamente dos dados fornecidos no enunciado.</p>
+  <div class="meta">
+    <div><b>Disciplina</b> Gestão de Caixa e Capital de Giro</div>
+    <div><b>Empresas analisadas</b> 4</div>
+    <div><b>NCG total estimada</b> R$ 1.256.588</div>
+    <div><b>Caixa próprio total</b> R$ 257.128</div>
+    <div><b>Gap agregado</b> <span class="v-red">R$ −999.460</span></div>
+  </div>
+  <div class="disclaimer">
+    <strong>Aviso.</strong> Este parecer foi elaborado com apoio de inteligência artificial para auxiliar na análise de exercícios de gestão de caixa e capital de giro. Como qualquer ferramenta de apoio, podem ocorrer falhas de interpretação ou cálculo. É fundamental a participação ativa dos alunos na revisão das análises, validação dos cálculos e discussão das conclusões apresentadas.
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="tabs-inner">
+    <button class="tab on" data-t="p1">Resumo Executivo</button>
+    <button class="tab" data-t="p2">Dados &amp; Cálculos</button>
+    <button class="tab" data-t="p3">Ciclos &amp; Semáforo</button>
+    <button class="tab" data-t="p4">NCG × Caixa</button>
+    <button class="tab" data-t="p5">Diagnóstico Individual</button>
+    <button class="tab" data-t="p6">Respostas do Exercício</button>
+    <button class="tab" data-t="p7">Plano de Ação</button>
+    <button class="tab" data-t="p8">Publicar no GitHub</button>
+  </div>
+</nav>
+
+<!-- ============ 1 RESUMO ============ -->
+<section class="panel on" id="p1">
+  <h2>1. Resumo Executivo</h2>
+  <p class="lead">As quatro empresas apresentam ciclo financeiro positivo e caixa próprio inferior à necessidade estimada de capital de giro. O problema, porém, não é homogêneo: em duas empresas a causa é <strong style="color:var(--gold-2)">descasamento de prazos</strong>; nas outras duas o ciclo é apenas o sintoma — a causa real é <strong style="color:var(--red)">compras superiores às vendas</strong>, o que destrói caixa independentemente de qualquer renegociação de prazo.</p>
+
+  <div class="grid g4" style="margin-top:22px">
+    <div class="card kpi"><div class="label">Maior pressão de caixa</div><div class="value v-red">Smart Constr.</div><div class="foot">CF 51 dias · gap R$ −382.980</div></div>
+    <div class="card kpi"><div class="label">Melhor equilíbrio relativo</div><div class="value v-green">Smart Agro</div><div class="foot">CF 25 dias · menor ciclo financeiro</div></div>
+    <div class="card kpi"><div class="label">Maior ciclo operacional</div><div class="value v-orange">138 dias</div><div class="foot">Smart Construções (PME 49 + PMR 89)</div></div>
+    <div class="card kpi"><div class="label">Cobertura média de caixa</div><div class="value v-gold">7,3 dias</div><div class="foot">de vendas — todas abaixo de 11 dias</div></div>
+  </div>
+
+  <div class="warnbox">
+    <strong>Achado crítico que o ciclo financeiro esconde.</strong> Vida Saúde compra R$ 1,30 para cada R$ 1,00 vendido (−30,1% de margem bruta implícita) e Smart Agro, R$ 1,19 (−18,5%). Ambas aparecem em semáforo amarelo pelo ciclo, mas são as duas piores estruturas econômicas do grupo. Crédito emergencial para essas empresas apenas financia prejuízo operacional — não resolve caixa.
+  </div>
+
+  <h3>Panorama consolidado</h3>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>Empresa</th><th>CO (dias)</th><th>CF (dias)</th><th>NCG estimada</th><th>Caixa inicial</th><th>Gap</th><th>Cobertura</th><th>Semáforo</th></tr></thead>
+    <tbody>
+      <tr><td>Smart Agro</td><td class="num">110</td><td class="num">25</td><td class="num">R$ 241.455</td><td class="num">R$ 65.076</td><td class="num v-red">−176.379</td><td class="num">6,7 d</td><td><span class="pill p-yellow">🟡 ATENÇÃO</span></td></tr>
+      <tr><td>Vida Saúde</td><td class="num">113</td><td class="num">30</td><td class="num">R$ 263.858</td><td class="num">R$ 54.885</td><td class="num v-red">−208.973</td><td class="num">6,2 d</td><td><span class="pill p-yellow">🟡 ATENÇÃO</span></td></tr>
+      <tr><td>Alpha Construções</td><td class="num">105</td><td class="num">38</td><td class="num">R$ 317.024</td><td class="num">R$ 85.896</td><td class="num v-red">−231.128</td><td class="num">10,3 d</td><td><span class="pill p-orange">🟠 PRESSÃO</span></td></tr>
+      <tr><td>Smart Construções</td><td class="num">138</td><td class="num">51</td><td class="num">R$ 434.251</td><td class="num">R$ 51.271</td><td class="num v-red">−382.980</td><td class="num">6,0 d</td><td><span class="pill p-orange">🟠 PRESSÃO</span></td></tr>
+    </tbody>
+    <tfoot><tr><td>TOTAL</td><td class="num">—</td><td class="num">—</td><td class="num">R$ 1.256.588</td><td class="num">R$ 257.128</td><td class="num v-red">−999.460</td><td class="num">7,3 d</td><td></td></tr></tfoot>
+  </table>
+  </div>
+
+  <h3>As três conclusões que importam</h3>
+  <div class="grid g3">
+    <div class="card">
+      <div class="pill p-purple" style="margin-bottom:12px">01 · DIAGNÓSTICO</div>
+      <p style="font-size:13.5px">Nenhuma empresa tem caixa próprio suficiente. O caixa cobre entre <b class="num">6,0 e 10,3 dias</b> de vendas, enquanto o ciclo financeiro exige financiar entre <b class="num">25 e 51 dias</b>. O gap agregado é de aproximadamente <b class="num v-red">R$ 1,0 milhão</b>.</p>
+    </div>
+    <div class="card">
+      <div class="pill p-purple" style="margin-bottom:12px">02 · CAUSA RAIZ</div>
+      <p style="font-size:13.5px">O PMR é o vilão dominante: entre <b class="num">68 e 89 dias</b> em todas. Reduzir 15 dias de PMR libera aproximadamente <b class="num v-green">R$ 530 mil</b> de caixa no conjunto — mais que o dobro do caixa próprio total disponível hoje.</p>
+    </div>
+    <div class="card">
+      <div class="pill p-purple" style="margin-bottom:12px">03 · DECISÃO</div>
+      <p style="font-size:13.5px">Crédito emergencial deve ir para <b class="v-green">Alpha Construções</b> e <b class="v-green">Smart Construções</b> — as duas com margem bruta implícita positiva. As demais precisam antes corrigir a relação compras/vendas.</p>
+    </div>
+  </div>
+
+  <h3>Ranking financeiro (por ciclo financeiro)</h3>
+  <div class="card" style="padding:24px">
+    <div class="bar-row"><div>🥇 Smart Agro</div><div class="bar-track"><div class="bar-fill" style="width:49%;background:linear-gradient(90deg,#e8c85a,#f0d78a)"></div></div><div class="bar-val">25 dias 🟡</div></div>
+    <div class="bar-row"><div>🥈 Vida Saúde</div><div class="bar-track"><div class="bar-fill" style="width:59%;background:linear-gradient(90deg,#e8c85a,#f0d78a)"></div></div><div class="bar-val">30 dias 🟡</div></div>
+    <div class="bar-row"><div>🥉 Alpha Construções</div><div class="bar-track"><div class="bar-fill" style="width:75%;background:linear-gradient(90deg,#ef8f4b,#f5ab74)"></div></div><div class="bar-val">38 dias 🟠</div></div>
+    <div class="bar-row"><div>4º Smart Construções</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:linear-gradient(90deg,#ef5a6f,#f5849a)"></div></div><div class="bar-val">51 dias 🟠</div></div>
+    <p style="font-size:12.5px;color:var(--txt-3);margin-top:16px">O ranking considera prioritariamente o ciclo financeiro calculado a partir dos dados fornecidos. Ele não incorpora a margem bruta implícita — ver ressalva na aba <b>Diagnóstico Individual</b>.</p>
+  </div>
+</section>
+
+<!-- ============ 2 DADOS ============ -->
+<section class="panel" id="p2">
+  <h2>2. Organização dos Dados</h2>
+  <p class="lead">Dados extraídos integralmente do enunciado. Nenhum valor foi estimado ou complementado.</p>
+
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>Empresa</th><th>Setor</th><th>PMR</th><th>PME</th><th>PMP</th><th>Vendas médias</th><th>Compras médias</th><th>Caixa inicial</th></tr></thead>
+    <tbody>
+      <tr><td>Vida Saúde</td><td style="text-align:right;color:var(--txt-3)">Turismo</td><td class="num">87</td><td class="num">26</td><td class="num">83</td><td class="num">R$ 263.858</td><td class="num">R$ 343.217</td><td class="num">R$ 54.885</td></tr>
+      <tr><td>Smart Agro</td><td style="text-align:right;color:var(--txt-3)">Alimentação</td><td class="num">68</td><td class="num">42</td><td class="num">85</td><td class="num">R$ 289.746</td><td class="num">R$ 343.493</td><td class="num">R$ 65.076</td></tr>
+      <tr><td>Smart Construções</td><td style="text-align:right;color:var(--txt-3)">Educação</td><td class="num">89</td><td class="num">49</td><td class="num">87</td><td class="num">R$ 255.442</td><td class="num">R$ 244.492</td><td class="num">R$ 51.271</td></tr>
+      <tr><td>Alpha Construções</td><td style="text-align:right;color:var(--txt-3)">Agroindústria</td><td class="num">74</td><td class="num">31</td><td class="num">67</td><td class="num">R$ 250.282</td><td class="num">R$ 221.583</td><td class="num">R$ 85.896</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="font-size:12.5px;color:var(--txt-3);margin-top:8px">Observação de consistência: no enunciado, os setores atribuídos não correspondem aos nomes das empresas (ex.: "Smart Construções — Educação"). Como se trata de dados fictícios do exercício, os valores foram mantidos exatamente como fornecidos.</p>
+
+  <h2>3. Cálculos Financeiros</h2>
+  <div class="flowbox">
+    <span class="b">📦 COMPRA</span><span class="ar">→</span><span class="b">ESTOQUE · PME</span><span class="ar">→</span><span class="b">🛒 VENDA</span><span class="ar">→</span><span class="b">🧾 A RECEBER · PMR</span><span class="ar">→</span><span class="b">💰 RECEBIMENTO</span>
+  </div>
+  <div class="flowbox">
+    <span class="b">🏭 PAGAMENTO AO FORNECEDOR · PMP</span><span class="ar">→</span><span class="b" style="border-color:rgba(239,90,111,.4)">🏦 NECESSIDADE DE FINANCIAMENTO</span><span class="ar">→</span><span class="b">💰 ENTRADA DO CLIENTE</span>
+  </div>
+
+  <h3>3.1 Ciclo Operacional — CO = PME + PMR</h3>
+  <div class="calc">Vida Saúde          PME 26 + PMR 87 = <b>113 dias</b>
+Smart Agro          PME 42 + PMR 68 = <b>110 dias</b>
+Smart Construções   PME 49 + PMR 89 = <b>138 dias</b>
+Alpha Construções   PME 31 + PMR 74 = <b>105 dias</b></div>
+
+  <h3>3.2 Ciclo Financeiro — CF = CO − PMP</h3>
+  <div class="calc">Vida Saúde          113 − 83 = <b>30 dias</b>
+Smart Agro          110 − 85 = <b>25 dias</b>
+Smart Construções   138 − 87 = <b>51 dias</b>
+Alpha Construções   105 − 67 = <b>38 dias</b></div>
+
+  <h3>3.3 Vendas médias diárias — Vendas ÷ 30</h3>
+  <div class="calc">Vida Saúde          263.858 ÷ 30 = <b>R$ 8.795,27/dia</b>
+Smart Agro          289.746 ÷ 30 = <b>R$ 9.658,20/dia</b>
+Smart Construções   255.442 ÷ 30 = <b>R$ 8.514,73/dia</b>
+Alpha Construções   250.282 ÷ 30 = <b>R$ 8.342,73/dia</b></div>
+
+  <h3>3.4 NCG estimada — CF × Vendas diárias</h3>
+  <div class="calc">Vida Saúde          30 × 8.795,27 = <b>R$ 263.858,00</b>
+Smart Agro          25 × 9.658,20 = <b>R$ 241.455,00</b>
+Smart Construções   51 × 8.514,73 = <b>R$ 434.251,40</b>
+Alpha Construções   38 × 8.342,73 = <b>R$ 317.023,87</b>
+                                    ─────────────────
+TOTAL                               <b>R$ 1.256.588,27</b></div>
+
+  <h3>3.5 Margem bruta implícita — 1 − (Compras ÷ Vendas)</h3>
+  <p class="lead">Cálculo adicional, não solicitado no roteiro, mas decisivo para a recomendação de crédito.</p>
+  <div class="calc">Vida Saúde          1 − (343.217 ÷ 263.858) = <b>−30,1%</b>   🚨
+Smart Agro          1 − (343.493 ÷ 289.746) = <b>−18,5%</b>   🚨
+Smart Construções   1 − (244.492 ÷ 255.442) = <b>+4,3%</b>    ⚠️
+Alpha Construções   1 − (221.583 ÷ 250.282) = <b>+11,5%</b>   ✅</div>
+</section>
+
+<!-- ============ 3 CICLOS ============ -->
+<section class="panel" id="p3">
+  <h2>4. Semáforo do Ciclo Financeiro</h2>
+  <p class="lead">Critérios do roteiro: 🟢 até 10 dias · 🟡 de 11 a 30 dias · 🟠 de 31 a 60 dias · 🔴 acima de 60 dias · 🟢🟢 ciclo negativo.</p>
+
+  <div class="grid g4">
+    <div class="card kpi"><div class="label">Smart Agro</div><div class="value v-yellow">25 <span style="font-size:15px">dias</span></div><div class="foot">🟡 Necessidade moderada de financiamento do capital de giro.</div></div>
+    <div class="card kpi"><div class="label">Vida Saúde</div><div class="value v-yellow">30 <span style="font-size:15px">dias</span></div><div class="foot">🟡 No limite superior da faixa de atenção.</div></div>
+    <div class="card kpi"><div class="label">Alpha Construções</div><div class="value v-orange">38 <span style="font-size:15px">dias</span></div><div class="foot">🟠 Precisa financiar parcela relevante da operação.</div></div>
+    <div class="card kpi"><div class="label">Smart Construções</div><div class="value v-orange">51 <span style="font-size:15px">dias</span></div><div class="foot">🟠 Forte descasamento entre pagamento e recebimento.</div></div>
+  </div>
+
+  <h3>Decomposição do ciclo — PME + PMR − PMP</h3>
+  <p class="lead">A barra mostra quanto cada componente contribui para o ciclo operacional; o bloco vermelho é o ciclo financeiro remanescente após o financiamento dos fornecedores.</p>
+
+  <div style="margin-top:18px">
+    <div style="font-size:13.5px;font-weight:600;margin-bottom:7px">Vida Saúde · CO 113 → CF 30</div>
+    <div class="stack">
+      <div class="seg" style="width:18.8%;background:#7c6bf5">PME 26</div>
+      <div class="seg" style="width:63.0%;background:#a394ff">PMR 87</div>
+      <div class="seg" style="width:18.2%;background:#ef5a6f;color:#fff">CF 30</div>
+    </div>
+    <div style="font-size:12px;color:var(--txt-3);margin-bottom:22px">PMP 83 cobre 73% do ciclo operacional</div>
+
+    <div style="font-size:13.5px;font-weight:600;margin-bottom:7px">Smart Agro · CO 110 → CF 25</div>
+    <div class="stack">
+      <div class="seg" style="width:31.1%;background:#7c6bf5">PME 42</div>
+      <div class="seg" style="width:50.4%;background:#a394ff">PMR 68</div>
+      <div class="seg" style="width:18.5%;background:#ef5a6f;color:#fff">CF 25</div>
+    </div>
+    <div style="font-size:12px;color:var(--txt-3);margin-bottom:22px">PMP 85 cobre 77% do ciclo operacional — melhor alavancagem de fornecedores do grupo</div>
+
+    <div style="font-size:13.5px;font-weight:600;margin-bottom:7px">Smart Construções · CO 138 → CF 51</div>
+    <div class="stack">
+      <div class="seg" style="width:28.9%;background:#7c6bf5">PME 49</div>
+      <div class="seg" style="width:52.4%;background:#a394ff">PMR 89</div>
+      <div class="seg" style="width:30.0%;background:#ef5a6f;color:#fff">CF 51</div>
+    </div>
+    <div style="font-size:12px;color:var(--txt-3);margin-bottom:22px">PMP 87 cobre apenas 63% do ciclo operacional — o mais longo do grupo</div>
+
+    <div style="font-size:13.5px;font-weight:600;margin-bottom:7px">Alpha Construções · CO 105 → CF 38</div>
+    <div class="stack">
+      <div class="seg" style="width:22.9%;background:#7c6bf5">PME 31</div>
+      <div class="seg" style="width:54.8%;background:#a394ff">PMR 74</div>
+      <div class="seg" style="width:28.1%;background:#ef5a6f;color:#fff">CF 38</div>
+    </div>
+    <div style="font-size:12px;color:var(--txt-3);margin-bottom:10px">PMP 67 cobre 64% do ciclo operacional — menor prazo de fornecedor do grupo</div>
+  </div>
+
+  <div class="legend">
+    <span><i style="background:#7c6bf5"></i>PME — Estocagem</span>
+    <span><i style="background:#a394ff"></i>PMR — Recebimento</span>
+    <span><i style="background:#ef5a6f"></i>CF — Ciclo financeiro (dias a financiar)</span>
+  </div>
+
+  <h2>6. Barra Visual de Pressão sobre o Caixa</h2>
+  <div class="grid g2">
+    <div class="card"><b>Smart Agro</b><div style="margin-top:10px;font-family:'IBM Plex Mono',monospace;font-size:17px">🟡 ▰▰▱▱▱ <span style="font-size:13px;color:var(--txt-2)">Moderada</span></div><p style="font-size:12.5px;margin-top:8px">CF 25 dias; 6,7 dias de cobertura de caixa.</p></div>
+    <div class="card"><b>Vida Saúde</b><div style="margin-top:10px;font-family:'IBM Plex Mono',monospace;font-size:17px">🟡 ▰▰▰▱▱ <span style="font-size:13px;color:var(--txt-2)">Moderada-alta</span></div><p style="font-size:12.5px;margin-top:8px">CF 30 dias; 6,2 dias de cobertura de caixa.</p></div>
+    <div class="card"><b>Alpha Construções</b><div style="margin-top:10px;font-family:'IBM Plex Mono',monospace;font-size:17px">🟠 ▰▰▰▰▱ <span style="font-size:13px;color:var(--txt-2)">Elevada</span></div><p style="font-size:12.5px;margin-top:8px">CF 38 dias; 10,3 dias de cobertura — a maior folga relativa.</p></div>
+    <div class="card"><b>Smart Construções</b><div style="margin-top:10px;font-family:'IBM Plex Mono',monospace;font-size:17px">🟠 ▰▰▰▰▰ <span style="font-size:13px;color:var(--txt-2)">Muito elevada</span></div><p style="font-size:12.5px;margin-top:8px">CF 51 dias; apenas 6,0 dias de cobertura — o pior par do grupo.</p></div>
+  </div>
+</section>
+
+<!-- ============ 4 NCG ============ -->
+<section class="panel" id="p4">
+  <h2>8. Comparação entre NCG e Caixa Inicial</h2>
+  <p class="lead">Diferença financeira = Caixa Inicial − NCG estimada. Nenhuma empresa apresenta caixa próprio suficiente para financiar seu ciclo.</p>
+
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>Empresa</th><th>NCG estimada</th><th>Caixa inicial</th><th>Diferença</th><th>Caixa/NCG</th><th>Cobertura (dias de venda)</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Smart Agro</td><td class="num">R$ 241.455</td><td class="num">R$ 65.076</td><td class="num v-red">−R$ 176.379</td><td class="num">27%</td><td class="num">6,7</td><td><span class="pill p-red">🔴 INSUFICIENTE</span></td></tr>
+      <tr><td>Vida Saúde</td><td class="num">R$ 263.858</td><td class="num">R$ 54.885</td><td class="num v-red">−R$ 208.973</td><td class="num">21%</td><td class="num">6,2</td><td><span class="pill p-red">🔴 INSUFICIENTE</span></td></tr>
+      <tr><td>Alpha Construções</td><td class="num">R$ 317.024</td><td class="num">R$ 85.896</td><td class="num v-red">−R$ 231.128</td><td class="num">27%</td><td class="num">10,3</td><td><span class="pill p-red">🔴 INSUFICIENTE</span></td></tr>
+      <tr><td>Smart Construções</td><td class="num">R$ 434.251</td><td class="num">R$ 51.271</td><td class="num v-red">−R$ 382.980</td><td class="num">12%</td><td class="num">6,0</td><td><span class="pill p-red">🔴 CRÍTICO</span></td></tr>
+    </tbody>
+    <tfoot><tr><td>TOTAL</td><td class="num">R$ 1.256.588</td><td class="num">R$ 257.128</td><td class="num v-red">−R$ 999.460</td><td class="num">20%</td><td class="num">7,3</td><td></td></tr></tfoot>
+  </table>
+  </div>
+
+  <h3>NCG estimada × Caixa disponível</h3>
+  <div class="card" style="padding:26px">
+    <div class="bar-row"><div>Smart Constr. · NCG</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:linear-gradient(90deg,#ef5a6f,#f5849a)"></div></div><div class="bar-val">434.251</div></div>
+    <div class="bar-row"><div style="color:var(--txt-3);font-size:12px">— caixa</div><div class="bar-track"><div class="bar-fill" style="width:11.8%;background:#3fbf8f"></div></div><div class="bar-val">51.271</div></div>
+    <div style="height:14px"></div>
+    <div class="bar-row"><div>Alpha Constr. · NCG</div><div class="bar-track"><div class="bar-fill" style="width:73.0%;background:linear-gradient(90deg,#ef8f4b,#f5ab74)"></div></div><div class="bar-val">317.024</div></div>
+    <div class="bar-row"><div style="color:var(--txt-3);font-size:12px">— caixa</div><div class="bar-track"><div class="bar-fill" style="width:19.8%;background:#3fbf8f"></div></div><div class="bar-val">85.896</div></div>
+    <div style="height:14px"></div>
+    <div class="bar-row"><div>Vida Saúde · NCG</div><div class="bar-track"><div class="bar-fill" style="width:60.8%;background:linear-gradient(90deg,#e8c85a,#f0d78a)"></div></div><div class="bar-val">263.858</div></div>
+    <div class="bar-row"><div style="color:var(--txt-3);font-size:12px">— caixa</div><div class="bar-track"><div class="bar-fill" style="width:12.6%;background:#3fbf8f"></div></div><div class="bar-val">54.885</div></div>
+    <div style="height:14px"></div>
+    <div class="bar-row"><div>Smart Agro · NCG</div><div class="bar-track"><div class="bar-fill" style="width:55.6%;background:linear-gradient(90deg,#e8c85a,#f0d78a)"></div></div><div class="bar-val">241.455</div></div>
+    <div class="bar-row"><div style="color:var(--txt-3);font-size:12px">— caixa</div><div class="bar-track"><div class="bar-fill" style="width:15.0%;background:#3fbf8f"></div></div><div class="bar-val">65.076</div></div>
+  </div>
+  <p style="font-size:12.5px;color:var(--txt-3);margin-top:12px">Escala relativa ao maior valor (R$ 434.251). Esta comparação é uma estimativa baseada nos dados do exercício e não substitui um fluxo de caixa completo.</p>
+
+  <h2>9. Mapa de Risco Financeiro</h2>
+  <div class="grid g3" style="margin-top:18px">
+    <div class="card" style="border-color:rgba(232,200,90,.28)">
+      <div class="pill p-yellow" style="margin-bottom:14px">🟡 MELHOR EQUILÍBRIO RELATIVO</div>
+      <p style="font-size:13.5px"><b>Smart Agro (CF 25)</b> — melhor uso de prazo de fornecedor do grupo (PMP 85 &gt; PME 42 + margem de folga). Ressalva grave: compra 18,5% acima do que vende.</p>
+      <p style="font-size:13.5px;margin-top:10px"><b>Vida Saúde (CF 30)</b> — PMP 83 quase neutraliza o ciclo. Mesma ressalva, agravada: compra 30,1% acima do que vende.</p>
+    </div>
+    <div class="card" style="border-color:rgba(239,143,75,.28)">
+      <div class="pill p-orange" style="margin-bottom:14px">🟠 EXIGE ACOMPANHAMENTO</div>
+      <p style="font-size:13.5px"><b>Alpha Construções (CF 38)</b> — problema concentrado no <b>prazo de fornecedor</b>: PMP 67 é o menor do grupo, 18 dias abaixo da média dos pares. PMR 74 é o mais curto, e a margem (+11,5%) é a melhor.</p>
+    </div>
+    <div class="card" style="border-color:rgba(239,90,111,.28)">
+      <div class="pill p-red" style="margin-bottom:14px">🔴 MAIOR PRESSÃO SOBRE O CAIXA</div>
+      <p style="font-size:13.5px"><b>Smart Construções (CF 51)</b> — pressão vem de <b>dois componentes simultâneos</b>: PMR 89 (o mais longo) e PME 49 (o mais longo). O PMP 87, embora alto, é insuficiente diante de um CO de 138 dias. Caixa cobre apenas 12% da NCG.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5 DIAGNÓSTICO ============ -->
+<section class="panel" id="p5">
+  <h2>10. Diagnóstico Individual</h2>
+
+  <div class="card co-card c-red" style="margin-bottom:18px;border-radius:0 16px 16px 0">
+    <div style="display:flex;justify-content:space-between;align-items:start;flex-wrap:wrap;gap:12px">
+      <div><h3 style="margin:0;font-size:19px;font-family:'Fraunces',serif">🏢 Smart Construções</h3><div style="font-size:12.5px;color:var(--txt-3);margin-top:4px">Setor informado: Educação · CO 138 dias · CF 51 dias · Risco: <b class="v-red">Muito elevado</b></div></div>
+      <span class="pill p-orange">🟠 PRESSÃO ELEVADA</span>
+    </div>
+    <div class="grid g3" style="margin-top:18px">
+      <div><b style="font-size:13px;color:var(--green)">✅ Pontos positivos</b><ul style="font-size:13px"><li>Margem bruta implícita positiva (+4,3%) — vende acima do que compra</li><li>PMP 87 dias é o segundo maior do grupo</li></ul></div>
+      <div><b style="font-size:13px;color:var(--yellow)">⚠️ Pontos de atenção</b><ul style="font-size:13px"><li>PMR 89 dias — o mais longo do grupo</li><li>PME 49 dias — o mais longo do grupo</li><li>Caixa cobre apenas 12% da NCG estimada</li></ul></div>
+      <div><b style="font-size:13px;color:var(--purple-2)">💡 Recomendações</b><ul style="font-size:13px"><li>Atacar PMR e PME simultaneamente — nenhum isolado resolve</li><li>Reduzir PMR para 60 dias corta o CF de 51 para 22 dias</li><li>Elegível a crédito emergencial: margem positiva sustenta o serviço da dívida</li></ul></div>
+    </div>
+  </div>
+
+  <div class="card co-card c-orange" style="margin-bottom:18px;border-radius:0 16px 16px 0">
+    <div style="display:flex;justify-content:space-between;align-items:start;flex-wrap:wrap;gap:12px">
+      <div><h3 style="margin:0;font-size:19px;font-family:'Fraunces',serif">🏢 Alpha Construções</h3><div style="font-size:12.5px;color:var(--txt-3);margin-top:4px">Setor informado: Agroindústria · CO 105 dias · CF 38 dias · Risco: <b class="v-orange">Elevado</b></div></div>
+      <span class="pill p-orange">🟠 PRESSÃO ELEVADA</span>
+    </div>
+    <div class="grid g3" style="margin-top:18px">
+      <div><b style="font-size:13px;color:var(--green)">✅ Pontos positivos</b><ul style="font-size:13px"><li>Melhor margem bruta implícita do grupo (+11,5%)</li><li>Menor ciclo operacional (105 dias)</li><li>Maior caixa inicial (R$ 85.896) e maior cobertura (10,3 dias)</li></ul></div>
+      <div><b style="font-size:13px;color:var(--yellow)">⚠️ Pontos de atenção</b><ul style="font-size:13px"><li>PMP 67 dias — o menor do grupo, principal causa do CF alto</li><li>Ainda assim, caixa cobre apenas 27% da NCG</li></ul></div>
+      <div><b style="font-size:13px;color:var(--purple-2)">💡 Recomendações</b><ul style="font-size:13px"><li>Renegociar PMP de 67 para 85 dias (padrão dos pares) derruba o CF de 38 para 20 dias</li><li>Ganho estimado: R$ 150 mil de caixa liberado</li><li>1ª prioridade para crédito emergencial</li></ul></div>
+    </div>
+  </div>
+
+  <div class="card co-card c-yellow" style="margin-bottom:18px;border-radius:0 16px 16px 0">
+    <div style="display:flex;justify-content:space-between;align-items:start;flex-wrap:wrap;gap:12px">
+      <div><h3 style="margin:0;font-size:19px;font-family:'Fraunces',serif">🏢 Vida Saúde</h3><div style="font-size:12.5px;color:var(--txt-3);margin-top:4px">Setor informado: Turismo · CO 113 dias · CF 30 dias · Risco: <b class="v-red">Muito elevado (por margem)</b></div></div>
+      <span class="pill p-yellow">🟡 ATENÇÃO · ressalva</span>
+    </div>
+    <div class="grid g3" style="margin-top:18px">
+      <div><b style="font-size:13px;color:var(--green)">✅ Pontos positivos</b><ul style="font-size:13px"><li>PME 26 dias — o menor do grupo, giro de estoque eficiente</li><li>PMP 83 cobre 73% do ciclo operacional</li></ul></div>
+      <div><b style="font-size:13px;color:var(--yellow)">⚠️ Pontos de atenção</b><ul style="font-size:13px"><li><b class="v-red">Compra 30,1% acima do que vende</b> — destruição estrutural de caixa</li><li>PMR 87 dias, o segundo mais longo</li><li>Menor cobertura de caixa entre as amarelas (6,2 dias)</li></ul></div>
+      <div><b style="font-size:13px;color:var(--purple-2)">💡 Recomendações</b><ul style="font-size:13px"><li>Prioridade absoluta: revisar política de compras antes de qualquer ação de prazo</li><li>Semáforo amarelo do ciclo mascara o problema real</li><li>Não elegível a crédito emergencial sem plano de correção de margem</li></ul></div>
+    </div>
+  </div>
+
+  <div class="card co-card c-yellow" style="margin-bottom:18px;border-radius:0 16px 16px 0">
+    <div style="display:flex;justify-content:space-between;align-items:start;flex-wrap:wrap;gap:12px">
+      <div><h3 style="margin:0;font-size:19px;font-family:'Fraunces',serif">🏢 Smart Agro</h3><div style="font-size:12.5px;color:var(--txt-3);margin-top:4px">Setor informado: Alimentação · CO 110 dias · CF 25 dias · Risco: <b class="v-orange">Elevado (por margem)</b></div></div>
+      <span class="pill p-yellow">🟡 ATENÇÃO · ressalva</span>
+    </div>
+    <div class="grid g3" style="margin-top:18px">
+      <div><b style="font-size:13px;color:var(--green)">✅ Pontos positivos</b><ul style="font-size:13px"><li>Menor ciclo financeiro do grupo (25 dias)</li><li>Maior PMP (85 dias) — melhor financiamento por fornecedores</li><li>Maior volume de vendas (R$ 289.746)</li></ul></div>
+      <div><b style="font-size:13px;color:var(--yellow)">⚠️ Pontos de atenção</b><ul style="font-size:13px"><li><b class="v-red">Compra 18,5% acima do que vende</b></li><li>PME 42 dias — segundo maior estoque do grupo</li><li>Caixa cobre 27% da NCG</li></ul></div>
+      <div><b style="font-size:13px;color:var(--purple-2)">💡 Recomendações</b><ul style="font-size:13px"><li>Reduzir compras ao nível da demanda real — foco em giro de estoque</li><li>Melhor posição de ciclo do grupo; corrigida a margem, torna-se a mais saudável</li><li>Não elegível a crédito emergencial sem plano de correção de margem</li></ul></div>
+    </div>
+  </div>
+
+  <div class="warnbox">
+    <strong>Ressalva metodológica.</strong> O ranking por ciclo financeiro coloca Vida Saúde e Smart Agro à frente. Quando se incorpora a margem bruta implícita, a leitura se inverte: Alpha Construções e Smart Construções são as empresas com estrutura econômica viável. Nenhuma conclusão de insolvência pode ser tirada apenas do ciclo financeiro — os dados fornecidos não permitem essa afirmação.
+  </div>
+</section>
+
+<!-- ============ 6 RESPOSTAS ============ -->
+<section class="panel" id="p6">
+  <h2>14. Respostas às Perguntas do Exercício</h2>
+
+  <div class="q">
+    <div class="qh">1 · Qual empresa está mais exposta a problemas de caixa?</div>
+    <div class="qa">🚨 <strong>Smart Construções.</strong> Reúne o maior ciclo financeiro (51 dias), o maior ciclo operacional (138 dias), a maior NCG estimada (R$ 434.251) e o menor índice de cobertura — o caixa inicial equivale a apenas <span class="num">12%</span> da necessidade, o pior do grupo. O gap é de R$ 382.980.</div>
+  </div>
+
+  <div class="q">
+    <div class="qh">2 · Em quais empresas o capital próprio inicial parece insuficiente para manter a operação até os recebimentos?</div>
+    <div class="qa">🚨 <strong>Em todas as quatro.</strong> Nenhuma cobre mais de 27% da NCG estimada. Em dias de venda, o caixa dura entre <span class="num">6,0</span> (Smart Construções) e <span class="num">10,3</span> dias (Alpha), contra ciclos financeiros de 25 a 51 dias. O déficit agregado é de <span class="num">R$ 999.460</span>.</div>
+  </div>
+
+  <div class="q">
+    <div class="qh">3 · Qual delas parece ter maior risco de entrar no cheque especial ou atrasar pagamentos?</div>
+    <div class="qa">🚨 <strong>Smart Construções</strong>, pelo ciclo. Mas <strong>Vida Saúde</strong> merece igual atenção por motivo diferente: compra R$ 1,30 para cada R$ 1,00 vendido, o que consome caixa todo mês independentemente do prazo de recebimento. Smart Construções tem o risco mais imediato; Vida Saúde, o mais persistente.</div>
+  </div>
+
+  <div class="q">
+    <div class="qh">4 · Que medidas de curto prazo poderiam proteger o caixa dessas empresas?</div>
+    <div class="qa">💡 Em ordem de retorno sobre esforço: <b>(a)</b> antecipar recebíveis / oferecer desconto por pagamento à vista — PMR entre 68 e 89 dias é o maior estoque de caixa preso; <b>(b)</b> suspender compras acima da demanda em Vida Saúde e Smart Agro — efeito imediato e custo zero; <b>(c)</b> renegociar PMP em Alpha (67 dias, o menor do grupo); <b>(d)</b> implantar fluxo de caixa diário rolling 13 semanas antes de qualquer decisão de crédito.</div>
+  </div>
+
+  <div class="q">
+    <div class="qh">5 · Como um melhor alinhamento entre os prazos poderia melhorar a situação?</div>
+    <div class="qa">💡 O efeito é mensurável. Reduzir <b>15 dias de PMR</b> em todas libera aproximadamente <span class="num v-green">R$ 529.664</span> — mais que o dobro do caixa próprio total (R$ 257.128). Simulações individuais:
+      <ul style="margin-top:10px">
+        <li>Smart Construções: PMR 89 → 60 e PME 49 → 35 ⇒ CF cai de 51 para <b class="v-green">8 dias</b> (🟢)</li>
+        <li>Alpha: PMP 67 → 85 ⇒ CF cai de 38 para <b class="v-green">20 dias</b> (🟡)</li>
+        <li>Vida Saúde: PMR 87 → 65 ⇒ CF cai de 30 para <b class="v-green">8 dias</b> (🟢)</li>
+        <li>Smart Agro: PME 42 → 30 ⇒ CF cai de 25 para <b class="v-green">13 dias</b> (🟡)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="qh">6 · Se fosse possível ajudar apenas duas empresas com crédito emergencial, quais escolheriam? Por quê?</div>
+    <div class="qa">✅ <strong>Alpha Construções e Smart Construções.</strong> O critério não é quem tem o maior buraco, e sim quem consegue pagar o crédito de volta.
+      <ul style="margin-top:10px">
+        <li><b>Alpha Construções</b> — melhor margem bruta implícita (+11,5%), maior caixa inicial e menor ciclo operacional. O problema é isoladamente o PMP: crédito compra tempo enquanto a renegociação acontece. Menor risco de crédito do grupo.</li>
+        <li><b>Smart Construções</b> — maior necessidade absoluta (R$ 434 mil) com margem ainda positiva (+4,3%). Sem crédito, é a primeira a interromper pagamentos; com crédito e redução de PMR, retorna ao verde.</li>
+        <li><b>Por que não Vida Saúde e Smart Agro:</b> ambas operam com compras acima das vendas (−30,1% e −18,5% de margem implícita). Crédito nessas condições financia prejuízo operacional e amplia o endividamento sem gerar caixa. A intervenção correta nelas é revisão da política de compras — que não custa capital.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7 PLANO ============ -->
+<section class="panel" id="p7">
+  <h2>Plano de Ação — 90 dias</h2>
+  <p class="lead">Sequenciado por retorno sobre esforço. Ações de custo zero primeiro; captação de crédito apenas depois da correção estrutural.</p>
+
+  <div class="card" style="padding:8px 24px">
+    <div class="step"><div class="n">01</div><div><div class="t">Congelar compras acima da demanda — Vida Saúde e Smart Agro</div><div class="d">Bloquear novos pedidos até que a relação compras/vendas caia abaixo de 100%. Impacto imediato em caixa, custo zero, sem necessidade de terceiros.</div><div class="tag">D+0 A D+7 · CUSTO ZERO · IMPACTO ALTO</div></div></div>
+    <div class="step"><div class="n">02</div><div><div class="t">Implantar fluxo de caixa rolling 13 semanas nas 4 empresas</div><div class="d">Sem projeção semanal, qualquer decisão de crédito é feita às cegas. Base para as etapas seguintes e pré-requisito para conversa bancária.</div><div class="tag">D+0 A D+15 · CUSTO BAIXO · IMPACTO ALTO</div></div></div>
+    <div class="step"><div class="n">03</div><div><div class="t">Campanha de antecipação de recebíveis com desconto</div><div class="d">Foco em Smart Construções (PMR 89) e Vida Saúde (PMR 87). Desconto de até 2% para pagamento à vista tem custo inferior ao capital de giro bancário. Potencial: R$ 530 mil no conjunto com 15 dias de redução.</div><div class="tag">D+7 A D+45 · CUSTO MÉDIO · IMPACTO MUITO ALTO</div></div></div>
+    <div class="step"><div class="n">04</div><div><div class="t">Renegociar PMP da Alpha de 67 para 85 dias</div><div class="d">Alinhar ao padrão dos pares. Reduz o ciclo financeiro de 38 para 20 dias e libera cerca de R$ 150 mil sem custo financeiro.</div><div class="tag">D+15 A D+45 · CUSTO ZERO · IMPACTO ALTO</div></div></div>
+    <div class="step"><div class="n">05</div><div><div class="t">Ataque ao estoque — Smart Construções (PME 49) e Smart Agro (PME 42)</div><div class="d">Curva ABC, identificação de itens sem giro e liquidação. Cada 10 dias de PME reduzido equivale a 10 dias de ciclo financeiro.</div><div class="tag">D+15 A D+60 · CUSTO BAIXO · IMPACTO MÉDIO</div></div></div>
+    <div class="step"><div class="n">06</div><div><div class="t">Captação de capital de giro — apenas Alpha e Smart Construções</div><div class="d">Somente após as etapas 1 a 5, com fluxo projetado em mãos e valor dimensionado pela NCG residual, não pela NCG bruta atual. Avaliar capacidade de pagamento antes de contratar.</div><div class="tag">D+45 A D+90 · CUSTO ALTO · CONDICIONADO</div></div></div>
+    <div class="step"><div class="n">07</div><div><div class="t">Painel mensal de PMR / PME / PMP / CO / CF</div><div class="d">Monitoramento contínuo com formatação condicional pelas faixas de semáforo. Transforma o diagnóstico pontual em rotina de gestão.</div><div class="tag">D+30 EM DIANTE · CUSTO BAIXO · IMPACTO ESTRUTURAL</div></div></div>
+  </div>
+
+  <h2>16. Estrutura Sugerida para Excel</h2>
+  <pre class="code"><span class="c">-- Colunas base --</span>
+A: Empresa   B: Setor   C: PMR   D: PME   E: PMP
+F: Vendas_Médias   G: Compras_Médias   H: Caixa_Inicial
+
+<span class="c">-- Colunas calculadas --</span>
+I  Ciclo Operacional   <span class="k">=D2+C2</span>
+J  Ciclo Financeiro    <span class="k">=I2-E2</span>
+K  Vendas/dia          <span class="k">=F2/30</span>
+L  NCG estimada        <span class="k">=J2*K2</span>
+M  Gap de caixa        <span class="k">=H2-L2</span>
+N  Cobertura (dias)    <span class="k">=H2/K2</span>
+O  Margem implícita    <span class="k">=1-(G2/F2)</span>
+P  Semáforo            <span class="k">=SE(J2&lt;=10;"VERDE";SE(J2&lt;=30;"AMARELO";SE(J2&lt;=60;"LARANJA";"VERMELHO")))</span>
+
+<span class="c">-- Formatação condicional na coluna J --</span>
+J &lt;= 10   verde       J 11 a 30  amarelo
+J 31 a 60 laranja     J &gt; 60     vermelho
+
+<span class="c">-- Gráficos --</span>
+1. Barras: Ciclo Operacional por empresa
+2. Barras: Ciclo Financeiro por empresa
+3. Colunas agrupadas: NCG estimada x Caixa Inicial
+4. Barras empilhadas: PMR / PME / PMP</pre>
+
+  <h2>Ferramentas e Automações</h2>
+  <div class="grid g3">
+    <div class="card"><b style="font-size:13.5px">📊 Painel de ciclos automatizado</b><p style="font-size:13px;margin-top:8px">Power BI conectado ao ERP: PMR, PME e PMP recalculados diariamente a partir de contas a receber, estoque e contas a pagar. Elimina o levantamento manual mensal.</p></div>
+    <div class="card"><b style="font-size:13.5px">🤖 Agente de cobrança preventiva</b><p style="font-size:13px;margin-top:8px">Régua automatizada em D−5, D+1 e D+7 do vencimento. Em carteiras com PMR próximo de 90 dias, é a alavanca de maior retorno sobre esforço.</p></div>
+    <div class="card"><b style="font-size:13.5px">🧾 Alerta de compras acima da demanda</b><p style="font-size:13px;margin-top:8px">Regra que bloqueia pedido quando compras acumuladas do mês ultrapassam X% das vendas. Impediria, na origem, o padrão observado em Vida Saúde e Smart Agro.</p></div>
+  </div>
+
+  <h2>15. Conclusão</h2>
+  <div class="okbox" style="border-color:rgba(232,185,90,.3);background:rgba(232,185,90,.06)">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;color:var(--gold);margin-bottom:14px">🚦 VISÃO GERAL</div>
+    <div style="display:grid;gap:9px;font-size:14px">
+      <div>🟡 <b>Melhor situação de ciclo:</b> Smart Agro — CF 25 dias <span style="color:var(--txt-3)">(com ressalva de margem)</span></div>
+      <div>🟡 <b>Necessita acompanhamento:</b> Vida Saúde — CF 30 dias <span style="color:var(--txt-3)">(margem implícita de −30,1%)</span></div>
+      <div>🟠 <b>Pressão elevada:</b> Alpha Construções — CF 38 dias <span style="color:var(--txt-3)">(melhor estrutura econômica)</span></div>
+      <div>🔴 <b>Maior vulnerabilidade:</b> Smart Construções — CF 51 dias, maior CO (138), maior NCG</div>
+    </div>
+  </div>
+  <p style="margin-top:18px">A gestão de prazos é o instrumento de maior alavancagem disponível: sem aporte de capital, apenas alinhando PMR, PME e PMP aos melhores padrões do próprio grupo, as quatro empresas migrariam de faixa de semáforo. O controle do capital de giro, porém, só se sustenta quando a operação gera margem — motivo pelo qual duas destas empresas precisam de revisão comercial antes de qualquer discussão sobre crédito.</p>
+
+  <div class="disclaimer" style="margin-top:26px">
+    <strong>Observação final.</strong> Este parecer foi elaborado com apoio de inteligência artificial com o objetivo de apoiar o processo de aprendizagem. Os cálculos e interpretações apresentados devem ser analisados criticamente pelos alunos. A decisão final e as conclusões da atividade devem ser construídas pelo grupo, com base na discussão e validação das informações apresentadas.
+  </div>
+</section>
+
+<!-- ============ 8 GITHUB ============ -->
+<section class="panel" id="p8">
+  <h2>Publicar este dashboard no GitHub Pages</h2>
+  <p class="lead">Este arquivo é autocontido — todo o CSS e JavaScript estão embutidos. Basta hospedá-lo como <code style="font-family:'IBM Plex Mono',monospace;color:var(--gold-2)">index.html</code> e ele funciona em qualquer servidor estático, sem build.</p>
+
+  <h3>Opção A — Pelo navegador, sem instalar nada (5 minutos)</h3>
+  <div class="card" style="padding:8px 24px">
+    <div class="step"><div class="n">01</div><div><div class="t">Criar o repositório</div><div class="d">Acesse <a href="https://github.com/new" target="_blank">github.com/new</a>. Nome sugerido: <b class="num">gestao-caixa-grupo02</b>. Marque <b>Public</b> (obrigatório para GitHub Pages em conta gratuita) e clique em <b>Create repository</b>.</div></div></div>
+    <div class="step"><div class="n">02</div><div><div class="t">Subir o arquivo</div><div class="d">Na tela do repositório, clique em <b>uploading an existing file</b>, arraste o arquivo <b class="num">index.html</b> e confirme com <b>Commit changes</b>.</div></div></div>
+    <div class="step"><div class="n">03</div><div><div class="t">Ativar o Pages</div><div class="d">Vá em <b>Settings → Pages</b>. Em <i>Source</i>, escolha <b>Deploy from a branch</b>; em <i>Branch</i>, selecione <b>main</b> e a pasta <b>/ (root)</b>. Clique em <b>Save</b>.</div></div></div>
+    <div class="step"><div class="n">04</div><div><div class="t">Acessar a URL publicada</div><div class="d">Em cerca de 1 a 2 minutos o endereço fica ativo:<br><span class="num" style="color:var(--gold-2)">https://SEU-USUARIO.github.io/gestao-caixa-grupo02/</span></div></div></div>
+  </div>
+
+  <h3>Opção B — Pelo terminal, com Git</h3>
+  <pre class="code"><span class="c"># dentro da pasta onde está o index.html</span>
+git init
+git add index.html README.md
+git commit -m "Parecer executivo - Gestao de Caixa e Capital de Giro (Grupo 02)"
+git branch -M main
+git remote add origin https://github.com/<span class="k">SEU-USUARIO</span>/gestao-caixa-grupo02.git
+git push -u origin main
+
+<span class="c"># depois: Settings > Pages > Branch: main > / (root) > Save</span></pre>
+
+  <h3>Atualizações futuras</h3>
+  <pre class="code">git add index.html
+git commit -m "Atualiza numeros do parecer"
+git push
+<span class="c"># o Pages republica automaticamente em ~1 minuto</span></pre>
+
+  <div class="okbox">
+    <strong>Dica de portfólio.</strong> Este dashboard é um bom artefato público do método Flow 360: mostra o encadeamento dado → análise → visualização → decisão → automação com Agentes em um caso concreto. Se for usar comercialmente, vale adicionar no README o link para <a href="https://www.eficaciabi.com.br" target="_blank">www.eficaciabi.com.br</a> e trocar o cabeçalho da disciplina por uma apresentação do método.
+  </div>
+
+  <h3>README.md sugerido</h3>
+  <pre class="code"><span class="k"># Gestão de Caixa e Capital de Giro — Parecer Executivo</span>
+
+Dashboard interativo de análise de ciclo operacional, ciclo financeiro
+e necessidade de capital de giro (NCG) de quatro empresas.
+
+<span class="k">## O que contém</span>
+- Cálculo de Ciclo Operacional (PME + PMR) e Ciclo Financeiro (CO − PMP)
+- Semáforo de risco por faixa de ciclo financeiro
+- NCG estimada versus caixa inicial disponível
+- Diagnóstico individual e plano de ação de 90 dias
+- Estrutura de planilha e fórmulas para replicação em Excel
+
+<span class="k">## Stack</span>
+HTML, CSS e JavaScript puros, em arquivo único. Sem dependências, sem build.
+
+<span class="k">## Publicação</span>
+GitHub Pages — Settings > Pages > Branch: main > / (root)
+
+---
+MBA Analista Financeiro Empresarial · Grupo 02 · 2026</pre>
+</section>
+
+<footer>
+  <div>Parecer executivo elaborado com apoio de IA · Dados fictícios do exercício · MBA Analista Financeiro Empresarial</div>
+  <div>Lisandra Rosa · <a href="https://www.eficaciabi.com.br" target="_blank">Eficácia BI</a></div>
+</footer>
+
+</div>
+<script>
+document.querySelectorAll('.tab').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.tab').forEach(function(b){b.classList.remove('on')});
+    document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('on')});
+    btn.classList.add('on');
+    document.getElementById(btn.dataset.t).classList.add('on');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>

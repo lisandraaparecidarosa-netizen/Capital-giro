@@ -1,0 +1,8 @@
+# Publicação rápida
+
+git init
+git add .
+git commit -m "Parecer executivo - Gestao de Caixa e Capital de Giro (Grupo 02)"
+git branch -M main
+git remote add origin https://github.com/SEU-USUARIO/gestao-caixa-grupo02.git
+git push -u origin main
